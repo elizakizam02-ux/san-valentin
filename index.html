@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Yoni ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:auto;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    width:360px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{ color:#ff4d6d; }
+
+button{
+    margin:8px;
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ff1e4d;
+}
+
+.message{ display:none; margin-top:10px; font-size:14px; }
+
+#pregunta{ display:none; margin-top:15px; }
+
+#mensajeSi{
+    display:none;
+    margin-top:10px;
+    color:#ff4d6d;
+    font-weight:bold;
+}
+
+#juego{ display:none; margin-top:15px; }
+
+#resultadoJuego{
+    margin-top:10px;
+    font-weight:bold;
+}
+
+.corazonJuego{
+    font-size:30px;
+    cursor:pointer;
+    margin:5px;
+}
+
+.final{ display:none; margin-top:20px; }
+
+.final img{
+    width:200px;
+    border-radius:15px;
+}
+
+/* ✨ EFECTO NEÓN ✨ */
+.nombres{
+    font-size:26px;
+    margin-top:15px;
+    font-weight:bold;
+    color:#fff;
+    text-shadow:
+        0 0 5px #ff4d6d,
+        0 0 10px #ff4d6d,
+        0 0 20px #ff1e4d,
+        0 0 40px #ff1e4d;
+    animation: neon 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes neon{
+    from{
+        text-shadow:
+            0 0 5px #ff4d6d,
+            0 0 10px #ff4d6d,
+            0 0 20px #ff1e4d,
+            0 0 40px #ff1e4d;
+    }
+    to{
+        text-shadow:
+            0 0 10px #ff85a2,
+            0 0 20px #ff85a2,
+            0 0 30px #ff4d6d,
+            0 0 60px #ff1e4d;
+    }
+}
+
+/* Corazones finales */
+.corazonFinal{
+    position:fixed;
+    color:#ff4d6d;
+    animation: flotar 4s linear infinite;
+    z-index:999;
+}
+
+@keyframes flotar{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-10vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h1>FELIZ 14 DE FEBRERO MI AMOR❤️</h1>
+<p>Para mi Yoni...</p>
+
+<button onclick="mostrarCarta()">Abrir Carta 💌</button>
+
+<div class="message" id="carta">
+Desde Ecuador 🇪🇨 hasta Argentina 🇦🇷  
+mi corazón siempre viaja hasta ti.  
+Gracias por estar conmigo desde el 01/01/2024.  
+<br><br>
+<b>TE AMO INFINITAMENTE ❤️</b>
+<br><br>
+Siempre tú, siempre nosotros. 💕✨
+</div>
+
+<div id="contador"></div>
+
+<div id="pregunta">
+<p><b>¿Me amas demasiado, con todo tu corazón?</b></p>
+<button onclick="respuestaSi()">Sí ❤️</button>
+<button id="btnNo" onmouseover="moverNo()">No 😅</button>
+</div>
+
+<div id="mensajeSi">
+🥰 Sabía que dirías que sí.  
+Te amo demasiado para siempre y toda la eternidad ❤️😍
+</div>
+
+<div id="juego">
+<p><b>Mini juego: Encuentra el corazón de Jenni ❤️</b></p>
+<div id="corazones"></div>
+<div id="resultadoJuego"></div>
+</div>
+
+<div class="final" id="final">
+<img src="ositos.jpg" alt="Ositos enamorados">
+<div class="nombres">
+YONI ❤️ JENNI
+</div>
+</div>
+
+<audio id="musica" loop>
+<source src="kilometros.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+
+function mostrarCarta(){
+document.getElementById("carta").style.display="block";
+document.getElementById("pregunta").style.display="block";
+document.getElementById("musica").play();
+}
+
+function calcularDias(){
+const inicio = new Date("2024-01-01");
+const hoy = new Date();
+const dias = Math.floor((hoy - inicio)/(1000*60*60*24));
+document.getElementById("contador").innerHTML =
+"Llevamos juntos: " + dias + " días ❤️";
+}
+calcularDias();
+
+function respuestaSi(){
+document.getElementById("mensajeSi").style.display="block";
+document.getElementById("juego").style.display="block";
+crearJuego();
+}
+
+function moverNo(){
+const btn = document.getElementById("btnNo");
+btn.style.position="absolute";
+btn.style.top = Math.random()*80 + "%";
+btn.style.left = Math.random()*80 + "%";
+}
+
+let correcto;
+
+function crearJuego(){
+const contenedor = document.getElementById("corazones");
+contenedor.innerHTML="";
+correcto = Math.floor(Math.random()*6);
+
+for(let i=0;i<6;i++){
+let span = document.createElement("span");
+span.innerHTML="💖";
+span.className="corazonJuego";
+span.onclick=function(){verificar(i);};
+contenedor.appendChild(span);
+}
+}
+
+function verificar(indice){
+if(indice === correcto){
+document.getElementById("resultadoJuego").innerHTML =
+"💖 ¡Encontraste mi corazón! 💖<br><br>Eres el mejor, me encantas, te mereces muchos besos 😍❤️<br>Espero esta canción y la carta te guste tanto como a mí 😍❤️<br>Gracias por amarme y nunca dejarme sola, TE ADORO🥺❤️";
+document.getElementById("final").style.display="block";
+corazonesFinal();
+}else{
+document.getElementById("resultadoJuego").innerHTML =
+"Ese no es... intenta otra vez mi amor 💕";
+}
+}
+
+function corazonesFinal(){
+setInterval(function(){
+let heart = document.createElement("div");
+heart.innerHTML="❤️";
+heart.className="corazonFinal";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+document.body.appendChild(heart);
+
+setTimeout(function(){
+heart.remove();
+},4000);
+
+},300);
+}
+
+</script>
+
+</body>
+</html>
